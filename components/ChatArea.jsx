@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { Menu, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { ChatMessage } from './chat/ChatMessage';
 
 export function ChatArea({
@@ -25,9 +24,9 @@ export function ChatArea({
   }, [messages, isLoading]);
 
   return (
-    <div className="flex-1 flex flex-col h-full">
+    <div className="flex-1 flex flex-col min-h-0">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+      <div className="flex-shrink-0 flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
         <Button
           variant="ghost"
           size="icon"
@@ -48,7 +47,7 @@ export function ChatArea({
 
       {/* Error Message */}
       {error && (
-        <div className="mx-4 mt-4">
+        <div className="flex-shrink-0 mx-4 mt-4">
           <div className="max-w-3xl mx-auto p-3 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-lg flex items-center">
             <AlertCircle className="w-5 h-5 mr-2 shrink-0" />
             <span className="text-sm">{error}</span>
@@ -57,10 +56,10 @@ export function ChatArea({
       )}
 
       {/* Messages Area */}
-      <ScrollArea className="flex-1 p-4">
+      <div className="flex-1 overflow-y-auto p-4">
         <div className="max-w-3xl mx-auto">
           {messages.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full py-20 text-center">
+            <div className="flex flex-col items-center justify-center min-h-full py-20 text-center">
               <div className="text-4xl mb-4">💬</div>
               <h2 className="text-2xl font-semibold mb-2 text-zinc-900 dark:text-zinc-100">
                 Start a conversation
@@ -85,7 +84,7 @@ export function ChatArea({
             </>
           )}
         </div>
-      </ScrollArea>
+      </div>
     </div>
   );
 }
